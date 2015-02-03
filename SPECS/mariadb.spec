@@ -5,8 +5,8 @@
 %bcond_with tokudb
 
 Name: %{?scl_prefix}mariadb
-Version: 5.5.40
-Release: 10%{?dist}
+Version: 5.5.41
+Release: 12%{?dist}
 
 Summary: A community developed branch of MySQL
 Group: Applications/Databases
@@ -46,7 +46,7 @@ Patch5: mariadb-versioning.patch
 Patch6: mariadb-dubious-exports.patch
 Patch7: mariadb-s390-tsc.patch
 Patch8: mariadb-logrotate.patch
-Patch9: mariadb-cipherspec.patch
+Patch9: mariadb-cipherreplace.patch
 Patch10: mariadb-file-contents.patch
 Patch11: mariadb-string-overflow.patch
 Patch12: mariadb-dh1024.patch
@@ -54,6 +54,7 @@ Patch14: mariadb-basedir.patch
 Patch15: mariadb-covscan-signexpr.patch
 Patch16: mariadb-covscan-stroverflow.patch
 Patch17: mariadb-ssltest.patch
+Patch22: mariadb-expired-certs.patch
 Patch101: mariadb-scl-env-check.patch
 
 BuildRequires: perl, readline-devel, openssl-devel
@@ -199,6 +200,7 @@ MariaDB is a community developed branch of MySQL.
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
+%patch22 -p1
 
 # path fixes in source for dsc - using sed instead of patching, 
 # because we would need various patches for various collections
@@ -713,6 +715,16 @@ rm -f ${RPM_BUILD_ROOT}%{_datadir}/mysql/solaris/postinstall-solaris
 %{_mandir}/man1/mysql_client_test.1*
 
 %changelog
+* Thu Jan 29 2015 Honza Horak <hhorak@redhat.com> - 5.5.41-12
+- Include new certificate for tests
+  Related: #1186115
+
+* Tue Jan 27 2015 Matej Muzila <mmuzila@redhat.com> - 5.5.41-11
+- Rebase to 5.5.41
+  Also fix: CVE-2014-6568 CVE-2015-0374 CVE-2015-0381 CVE-2015-0382
+  CVE-2015-0391 CVE-2015-0411 CVE-2015-0432
+  Resolves: #1186115
+
 * Thu Nov 06 2014 Honza Horak <hhorak@redhat.com> - 5.5.40-10
 - Rebase to 5.5.40
   https://kb.askmonty.org/en/mariadb-5540-changelog/
