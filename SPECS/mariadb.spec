@@ -5,8 +5,8 @@
 %bcond_with tokudb
 
 Name: %{?scl_prefix}mariadb
-Version: 5.5.41
-Release: 12%{?dist}
+Version: 5.5.44
+Release: 1%{?dist}
 
 Summary: A community developed branch of MySQL
 Group: Applications/Databases
@@ -49,12 +49,10 @@ Patch8: mariadb-logrotate.patch
 Patch9: mariadb-cipherreplace.patch
 Patch10: mariadb-file-contents.patch
 Patch11: mariadb-string-overflow.patch
-Patch12: mariadb-dh1024.patch
 Patch14: mariadb-basedir.patch
 Patch15: mariadb-covscan-signexpr.patch
 Patch16: mariadb-covscan-stroverflow.patch
 Patch17: mariadb-ssltest.patch
-Patch22: mariadb-expired-certs.patch
 Patch101: mariadb-scl-env-check.patch
 
 BuildRequires: perl, readline-devel, openssl-devel
@@ -195,12 +193,10 @@ MariaDB is a community developed branch of MySQL.
 %patch9 -p1
 %patch10 -p1
 %patch11 -p1
-%patch12 -p1
 %patch14 -p1
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
-%patch22 -p1
 
 # path fixes in source for dsc - using sed instead of patching, 
 # because we would need various patches for various collections
@@ -333,13 +329,12 @@ done
   # manually.  Nonstandard options chosen are:
   # --force to continue tests after a failure
   # no retries please
-  # test SSL with --ssl
   # skip tests that are listed in rh-skipped-tests.list
   # avoid redundant test runs with --binlog-format=mixed
   # increase timeouts to prevent unwanted failures during mass rebuilds
   (
     cd mysql-test
-    perl ./mysql-test-run.pl --force --retry=0 --ssl \
+    perl ./mysql-test-run.pl --force --retry=0 \
 	--skip-test-list=rh-skipped-tests.list \
 	--suite-timeout=720 --testcase-timeout=30
     # cmake build scripts will install the var cruft if left alone :-(
@@ -715,15 +710,23 @@ rm -f ${RPM_BUILD_ROOT}%{_datadir}/mysql/solaris/postinstall-solaris
 %{_mandir}/man1/mysql_client_test.1*
 
 %changelog
+* Tue Jul 28 2015 Jakub Dorňák <jdornak@redhat.com> - 5.5.44-1
+- Rebase to 5.5.44
+  Also fix: CVE-2015-0501 CVE-2015-2568 CVE-2015-0499 CVE-2015-2571
+  CVE-2015-0433 CVE-2015-0441 CVE-2015-0505 CVE-2015-2573 CVE-2015-2582
+  CVE-2015-2620 CVE-2015-2643 CVE-2015-2648 CVE-2015-4737 CVE-2015-4752
+  CVE-2015-4757 
+  Resolves: #1247027
+
 * Thu Jan 29 2015 Honza Horak <hhorak@redhat.com> - 5.5.41-12
 - Include new certificate for tests
-  Related: #1186115
+  Related: #1186116
 
 * Tue Jan 27 2015 Matej Muzila <mmuzila@redhat.com> - 5.5.41-11
 - Rebase to 5.5.41
   Also fix: CVE-2014-6568 CVE-2015-0374 CVE-2015-0381 CVE-2015-0382
   CVE-2015-0391 CVE-2015-0411 CVE-2015-0432
-  Resolves: #1186115
+  Resolves: #1186116
 
 * Thu Nov 06 2014 Honza Horak <hhorak@redhat.com> - 5.5.40-10
 - Rebase to 5.5.40

@@ -13,9 +13,9 @@ Upstream bug: https://mariadb.atlassian.net/browse/MDEV-5529
 However, to stay binary compatible in F20 and lower, we need to use the
 former way.
 
-diff -up mariadb-5.5.40/libmysql/CMakeLists.txt.p5 mariadb-5.5.40/libmysql/CMakeLists.txt
---- mariadb-5.5.40/libmysql/CMakeLists.txt.p5	2014-10-08 14:19:52.000000000 +0100
-+++ mariadb-5.5.40/libmysql/CMakeLists.txt	2014-11-06 16:26:38.241842469 +0000
+diff -up mariadb-5.5.44/libmysql/CMakeLists.txt.orig mariadb-5.5.44/libmysql/CMakeLists.txt
+--- mariadb-5.5.44/libmysql/CMakeLists.txt.orig	2015-07-28 11:46:09.188788004 +0200
++++ mariadb-5.5.44/libmysql/CMakeLists.txt	2015-07-28 11:59:52.472574462 +0200
 @@ -1,5 +1,4 @@
 -# Copyright (c) 2006, 2013, Oracle and/or its affiliates.
 -# Copyright (c) 2009, 2013, SkySQL Ab.
@@ -54,7 +54,7 @@ diff -up mariadb-5.5.40/libmysql/CMakeLists.txt.p5 mariadb-5.5.40/libmysql/CMake
  mysql_fetch_row_cont
  mysql_fetch_row_start
  mysql_free_result_cont
-@@ -250,114 +243,73 @@ IF(CMAKE_SYSTEM_NAME MATCHES "Linux")
+@@ -255,113 +248,72 @@ IF(CMAKE_SYSTEM_NAME MATCHES "Linux")
    # for compatibility with distribution packages, so client shared library can 
    # painlessly replace the one supplied by the distribution.
    
@@ -164,7 +164,7 @@ diff -up mariadb-5.5.40/libmysql/CMakeLists.txt.p5 mariadb-5.5.40/libmysql/CMake
 -  CONFIGURE_FILE(
 -    ${VERSION_SCRIPT_TEMPLATE}
 -    ${CMAKE_CURRENT_BINARY_DIR}/libmysql_versions.ld
--    @ONLY@
+-    @ONLY
 -  )
 -  SET(VERSION_SCRIPT_LINK_FLAGS 
 -    "-Wl,${CMAKE_CURRENT_BINARY_DIR}/libmysql_versions.ld")
@@ -205,7 +205,7 @@ diff -up mariadb-5.5.40/libmysql/CMakeLists.txt.p5 mariadb-5.5.40/libmysql/CMake
 +      SET(VERSION_SCRIPT_TEMPLATE ${CMAKE_CURRENT_SOURCE_DIR}/libmysql.ver.in)
 +    ENDIF()
 +  ENDIF()
- 
++
 +  IF(VERSION_SCRIPT_TEMPLATE)
 +    # Generate version script.  
 +    # Create semicolon separated lists of functions to export from 
@@ -230,11 +230,10 @@ diff -up mariadb-5.5.40/libmysql/CMakeLists.txt.p5 mariadb-5.5.40/libmysql/CMake
 +    SET(VERSION_SCRIPT_LINK_FLAGS 
 +      "-Wl,--version-script=${CMAKE_CURRENT_BINARY_DIR}/libmysql.version")
 +  ENDIF()
-+  
+ 
  ENDIF()
  
- 
-@@ -387,7 +339,6 @@ MERGE_LIBRARIES(mysqlclient STATIC ${LIB
+@@ -392,7 +344,6 @@ MERGE_LIBRARIES(mysqlclient STATIC ${LIB
  # Visual Studio users need debug  static library for debug projects
  IF(MSVC)
   INSTALL_DEBUG_TARGET(mysqlclient DESTINATION ${INSTALL_LIBDIR}/debug)
@@ -242,7 +241,7 @@ diff -up mariadb-5.5.40/libmysql/CMakeLists.txt.p5 mariadb-5.5.40/libmysql/CMake
  ENDIF()
  
  IF(UNIX)
-@@ -406,9 +357,7 @@ IF(UNIX)
+@@ -411,9 +362,7 @@ IF(UNIX)
  ENDIF()
  
  IF(NOT DISABLE_SHARED)
@@ -253,7 +252,7 @@ diff -up mariadb-5.5.40/libmysql/CMakeLists.txt.p5 mariadb-5.5.40/libmysql/CMake
    IF(UNIX)
      # libtool compatability
      IF(CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR APPLE)
-@@ -425,8 +374,11 @@ IF(NOT DISABLE_SHARED)
+@@ -430,8 +379,11 @@ IF(NOT DISABLE_SHARED)
        SOVERSION "${SHARED_LIB_MAJOR_VERSION}")
      IF(LINK_FLAG_NO_UNDEFINED OR VERSION_SCRIPT_LINK_FLAGS)
        GET_TARGET_PROPERTY(libmysql_link_flags libmysql LINK_FLAGS)
