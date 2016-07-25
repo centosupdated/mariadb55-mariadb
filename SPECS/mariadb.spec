@@ -5,7 +5,7 @@
 %bcond_with tokudb
 
 Name: %{?scl_prefix}mariadb
-Version: 5.5.44
+Version: 5.5.49
 Release: 1%{?dist}
 
 Summary: A community developed branch of MySQL
@@ -710,6 +710,11 @@ rm -f ${RPM_BUILD_ROOT}%{_datadir}/mysql/solaris/postinstall-solaris
 %{_mandir}/man1/mysql_client_test.1*
 
 %changelog
+* Tue Jun 14 2016 Jakub Dorňák <jdornak@redhat.com> - 5.5.49-1
+- Rebase to 5.5.49
+  https://mariadb.com/kb/en/mariadb/mariadb-5549-release-notes/
+  Resolves: #1342454
+
 * Tue Jul 28 2015 Jakub Dorňák <jdornak@redhat.com> - 5.5.44-1
 - Rebase to 5.5.44
   Also fix: CVE-2015-0501 CVE-2015-2568 CVE-2015-0499 CVE-2015-2571
